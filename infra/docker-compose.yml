@@ -1,0 +1,13 @@
+services:
+  api:
+    build: ../services/api
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      THALA_DB: /data/thala.sqlite3
+      CORS_ORIGINS: http://localhost:3000
+    volumes: [thala_data:/data]
+    ports: ["8000:8000"]
+volumes:
+  thala_data:
